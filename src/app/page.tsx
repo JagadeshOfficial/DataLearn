@@ -1,11 +1,13 @@
 
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { CheckCircle, BookOpen, Award, TrendingUp } from 'lucide-react';
+import { CheckCircle, BookOpen, Award, TrendingUp, Star } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { courses } from '@/lib/data';
 import { CourseCard } from '@/components/course-card';
+import { Card, CardContent } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-background');
@@ -15,19 +17,43 @@ export default function Home() {
     {
       icon: <BookOpen className="h-10 w-10 text-accent" />,
       title: 'Expert-Led Curriculum',
-      description: 'Dive deep into data science with courses designed and taught by industry experts.',
+      description: 'Dive deep into data science with courses designed and taught by industry experts with real-world experience.',
     },
     {
       icon: <TrendingUp className="h-10 w-10 text-accent" />,
       title: 'Hands-On Learning',
-      description: 'Apply what you learn with real-world projects, interactive notebooks, and practical exercises.',
+      description: 'Apply what you learn with real-world projects, interactive notebooks, and practical exercises that build your portfolio.',
     },
     {
       icon: <Award className="h-10 w-10 text-accent" />,
       title: 'Career-Focused Skills',
-      description: 'Gain the skills needed for a career in data science and earn certificates to prove it.',
+      description: 'Gain the in-demand skills needed for a top career in data science and earn certificates to showcase your expertise.',
     },
   ];
+
+  const testimonials = [
+      {
+          name: "Sarah J.",
+          role: "Data Analyst",
+          quote: "The hands-on projects were invaluable. I was able to build a strong portfolio that helped me land my dream job!",
+          avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop",
+          hint: "female portrait"
+      },
+      {
+          name: "Michael B.",
+          role: "Machine Learning Engineer",
+          quote: "DataLearn's curriculum is top-notch. The deep learning course was challenging but incredibly rewarding.",
+          avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&h=400&fit=crop",
+          hint: "male portrait"
+      },
+      {
+          name: "Emily L.",
+          role: "Student",
+          quote: "As someone new to data science, the beginner courses were perfect. The instructors explain complex topics so clearly.",
+          avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop",
+          hint: "student portrait"
+      }
+  ]
 
   return (
     <>
@@ -38,7 +64,7 @@ export default function Home() {
             src={heroImage.imageUrl}
             alt={heroImage.description}
             fill
-            className="object-cover opacity-10"
+            className="object-cover opacity-20"
             data-ai-hint={heroImage.imageHint}
             priority
           />
@@ -89,8 +115,41 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Testimonials Section */}
+      <section className="py-16 md:py-24 bg-muted/30">
+          <div className="container mx-auto px-4">
+              <h2 className="text-center font-headline text-3xl font-bold md:text-4xl text-foreground mb-12">
+                  Trusted by Learners Worldwide
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  {testimonials.map((testimonial, index) => (
+                      <Card key={index} className="flex flex-col justify-between shadow-lg">
+                          <CardContent className="p-6 space-y-4">
+                              <div className="flex text-accent">
+                                  <Star className="fill-current" />
+                                  <Star className="fill-current" />
+                                  <Star className="fill-current" />
+                                  <Star className="fill-current" />
+                                  <Star className="fill-current" />
+                              </div>
+                              <p className="text-foreground/80 italic">"{testimonial.quote}"</p>
+                          </CardContent>
+                          <div className="p-6 pt-0 flex items-center gap-4">
+                              <Avatar>
+                                  <AvatarImage src={testimonial.avatar} alt={testimonial.name} data-ai-hint={testimonial.hint} />
+                                  <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
+                              </Avatar>
+                              <div>
+                                  <p className="font-semibold font-headline">{testimonial.name}</p>
+                                  <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                              </div>
+                          </div>
+                      </Card>
+                  ))}
+              </div>
+          </div>
+      </section>
     </>
   );
 }
-
-    
