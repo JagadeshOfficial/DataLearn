@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { BrainCircuit } from 'lucide-react';
+import { BrainCircuit, Book, LayoutDashboard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -15,24 +15,28 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { user } from '@/lib/data';
+import { useState, useEffect } from 'react';
 
 export function Header() {
   const pathname = usePathname();
-  const isAuthPage = pathname.startsWith('/login') || pathname === '/signup';
-   if (pathname.startsWith('/courses/')) {
-    const segments = pathname.split('/');
-    if (segments.includes('lessons') || segments.includes('quizzes') || segments.includes('assignments')) {
-      return null;
-    }
-  }
-
-  if (isAuthPage) return null;
-
   // Mocked for demonstration. In a real app, this would come from a session/context.
-  const isAuthenticated = false; // Set to false to show login options, true to show dashboard links
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  
+  useEffect(() => {
+    // This logic determines if a user is "logged in" based on the URL.
+    // In a real app, you would use a proper auth state management.
+    const authenticatedRoutes = ['/dashboard', '/instructor/dashboard', '/admin/dashboard', '/profile'];
+    const isAuth = authenticatedRoutes.some(route => pathname.startsWith(route));
+    setIsAuthenticated(isAuth);
+  }, [pathname]);
+
+  const isHidden = pathname.startsWith('/login') || pathname === '/signup' || 
+                   (pathname.startsWith('/courses/') && (pathname.includes('/lessons/') || pathname.includes('/quizzes/') || pathname.includes('/assignments/')));
+
+  if (isHidden) return null;
+
   // This would also come from the user's session data
   const userRole = 'student'; // Can be 'student', 'instructor', or 'admin'
-
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -41,22 +45,24 @@ export function Header() {
           <BrainCircuit className="h-6 w-6 text-accent" />
           <span className="font-bold font-headline text-xl">DataLearn</span>
         </Link>
-        {isAuthenticated && (
-            <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
-                {userRole === 'student' && (
-                  <>
-                    <Link href="/dashboard" className={cn("transition-colors hover:text-accent", pathname === "/dashboard" ? "text-accent" : "text-foreground/60")}>Dashboard</Link>
-                    <Link href="/courses" className={cn("transition-colors hover:text-accent", pathname.startsWith("/courses") ? "text-accent" : "text-foreground/60")}>Courses</Link>
-                  </>
-                )}
-                {userRole === 'instructor' && (
-                    <Link href="/instructor/dashboard" className={cn("transition-colors hover:text-accent", pathname.startsWith("/instructor") ? "text-accent" : "text-foreground/60")}>Instructor</Link>
-                )}
-                {userRole === 'admin' && (
-                    <Link href="/admin/dashboard" className={cn("transition-colors hover:text-accent", pathname.startsWith("/admin") ? "text-accent" : "text-foreground/60")}>Admin</Link>
-                )}
-            </nav>
-        )}
+        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
+          <Link href="/courses" className={cn("transition-colors hover:text-accent", pathname.startsWith("/courses") ? "text-accent" : "text-foreground/60")}>
+            <Book className="h-4 w-4 inline-block mr-1" />
+            Courses
+          </Link>
+          {isAuthenticated && userRole === 'student' && (
+            <Link href="/dashboard" className={cn("transition-colors hover:text-accent", pathname === "/dashboard" ? "text-accent" : "text-foreground/60")}>
+                <LayoutDashboard className="h-4 w-4 inline-block mr-1" />
+                Dashboard
+            </Link>
+          )}
+           {isAuthenticated && userRole === 'instructor' && (
+              <Link href="/instructor/dashboard" className={cn("transition-colors hover:text-accent", pathname.startsWith("/instructor") ? "text-accent" : "text-foreground/60")}>Instructor</Link>
+          )}
+          {isAuthenticated && userRole === 'admin' && (
+              <Link href="/admin/dashboard" className={cn("transition-colors hover:text-accent", pathname.startsWith("/admin") ? "text-accent" : "text-foreground/60")}>Admin</Link>
+          )}
+        </nav>
         <div className="flex flex-1 items-center justify-end space-x-4">
           {isAuthenticated ? (
              <DropdownMenu>
@@ -91,7 +97,7 @@ export function Header() {
             <>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost">Sign In</Button>
+                  <Button className="bg-accent text-accent-foreground hover:bg-accent/90">Sign In</Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem asChild>
@@ -105,10 +111,6 @@ export function Header() {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-
-              <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
-                <Link href="/signup">Sign Up</Link>
-              </Button>
             </>
           )}
         </div>
