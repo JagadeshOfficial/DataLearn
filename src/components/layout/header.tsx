@@ -24,6 +24,9 @@ export function Header() {
 
   // Mocked for demonstration. In a real app, this would come from a session/context.
   const isAuthenticated = true; 
+  // This would also come from the user's session data
+  const userRole = 'admin'; // Can be 'student', 'instructor', or 'admin'
+
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -34,8 +37,18 @@ export function Header() {
         </Link>
         {isAuthenticated && (
             <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
-                <Link href="/dashboard" className={cn("transition-colors hover:text-accent", pathname === "/dashboard" ? "text-accent" : "text-foreground/60")}>Dashboard</Link>
-                <Link href="/courses" className={cn("transition-colors hover:text-accent", pathname.startsWith("/courses") ? "text-accent" : "text-foreground/60")}>Courses</Link>
+                {userRole !== 'admin' && (
+                  <>
+                    <Link href="/dashboard" className={cn("transition-colors hover:text-accent", pathname === "/dashboard" ? "text-accent" : "text-foreground/60")}>Dashboard</Link>
+                    <Link href="/courses" className={cn("transition-colors hover:text-accent", pathname.startsWith("/courses") ? "text-accent" : "text-foreground/60")}>Courses</Link>
+                  </>
+                )}
+                {userRole === 'instructor' && (
+                    <Link href="/instructor/dashboard" className={cn("transition-colors hover:text-accent", pathname.startsWith("/instructor") ? "text-accent" : "text-foreground/60")}>Instructor</Link>
+                )}
+                {userRole === 'admin' && (
+                    <Link href="/admin/dashboard" className={cn("transition-colors hover:text-accent", pathname.startsWith("/admin") ? "text-accent" : "text-foreground/60")}>Admin</Link>
+                )}
             </nav>
         )}
         <div className="flex flex-1 items-center justify-end space-x-4">
