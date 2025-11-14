@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { BrainCircuit, Book, LayoutDashboard } from 'lucide-react';
+import { BrainCircuit, Book, LayoutDashboard, Info, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -49,6 +49,14 @@ export function Header() {
           <Link href="/courses" className={cn("transition-colors hover:text-accent", pathname.startsWith("/courses") ? "text-accent" : "text-foreground/60")}>
             <Book className="h-4 w-4 inline-block mr-1" />
             Courses
+          </Link>
+          <Link href="/about" className={cn("transition-colors hover:text-accent", pathname === "/about" ? "text-accent" : "text-foreground/60")}>
+            <Info className="h-4 w-4 inline-block mr-1" />
+            About
+          </Link>
+          <Link href="/contact" className={cn("transition-colors hover:text-accent", pathname === "/contact" ? "text-accent" : "text-foreground/60")}>
+            <Mail className="h-4 w-4 inline-block mr-1" />
+            Contact
           </Link>
           {isAuthenticated && userRole === 'student' && (
             <Link href="/dashboard" className={cn("transition-colors hover:text-accent", pathname === "/dashboard" ? "text-accent" : "text-foreground/60")}>

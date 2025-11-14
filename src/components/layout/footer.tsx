@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 
 export function Footer() {
   const pathname = usePathname();
-  const isAuthPage = pathname === '/login' || pathname === '/signup';
+  const isAuthPage = pathname.startsWith('/login') || pathname === '/signup';
   if (pathname.startsWith('/courses/')) {
     const segments = pathname.split('/');
     if (segments.includes('lessons') || segments.includes('quizzes') || segments.includes('assignments')) {
@@ -28,7 +28,8 @@ export function Footer() {
             © {new Date().getFullYear()} DataLearn. All rights reserved.
           </p>
           <nav className="flex gap-4">
-            <Link href="#" className="text-sm hover:text-accent transition-colors">About</Link>
+            <Link href="/about" className="text-sm hover:text-accent transition-colors">About</Link>
+            <Link href="/contact" className="text-sm hover:text-accent transition-colors">Contact</Link>
             <Link href="#" className="text-sm hover:text-accent transition-colors">Privacy</Link>
             <Link href="#" className="text-sm hover:text-accent transition-colors">Terms</Link>
           </nav>
