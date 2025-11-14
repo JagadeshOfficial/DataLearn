@@ -1,28 +1,31 @@
+
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { CheckCircle, BookOpen, Award } from 'lucide-react';
+import { CheckCircle, BookOpen, Award, TrendingUp } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { courses } from '@/lib/data';
+import { CourseCard } from '@/components/course-card';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-background');
+  const featuredCourses = courses.slice(0, 4);
 
   const features = [
     {
       icon: <BookOpen className="h-10 w-10 text-accent" />,
-      title: '100% Data Science Focused',
-      description: 'Our curriculum is specifically designed to build a strong foundation in data science.',
+      title: 'Expert-Led Curriculum',
+      description: 'Dive deep into data science with courses designed and taught by industry experts.',
     },
     {
-      icon: <CheckCircle className="h-10 w-10 text-accent" />,
-      title: 'Interactive Video Lessons',
-      description: 'Engage with high-quality video content and interactive exercises to master concepts.',
+      icon: <TrendingUp className="h-10 w-10 text-accent" />,
+      title: 'Hands-On Learning',
+      description: 'Apply what you learn with real-world projects, interactive notebooks, and practical exercises.',
     },
     {
       icon: <Award className="h-10 w-10 text-accent" />,
-      title: 'Certificates of Completion',
-      description: 'Earn a certificate for each course you complete to showcase on your profile.',
+      title: 'Career-Focused Skills',
+      description: 'Gain the skills needed for a career in data science and earn certificates to prove it.',
     },
   ];
 
@@ -42,14 +45,28 @@ export default function Home() {
         )}
         <div className="container mx-auto px-4 text-center relative">
           <h1 className="font-headline text-4xl font-bold md:text-6xl text-foreground">
-            Unlock the Power of Data
+            Master Data Science, Hands-On
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-foreground/80">
-            DataLearn provides a comprehensive, hands-on learning experience to master data science. Start your journey today.
+            Our platform provides a project-based curriculum to help you build a portfolio and launch your data science career.
           </p>
           <Button asChild size="lg" className="mt-8 bg-accent text-accent-foreground hover:bg-accent/90">
-            <Link href="/courses">Explore Courses</Link>
+            <Link href="/courses">Explore All Courses</Link>
           </Button>
+        </div>
+      </section>
+      
+      {/* Featured Courses Section */}
+      <section className="py-16 md:py-24 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <h2 className="text-center font-headline text-3xl font-bold md:text-4xl text-foreground mb-12">
+            Featured Courses
+          </h2>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {featuredCourses.map((course) => (
+                <CourseCard key={course.id} course={course} />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -61,17 +78,13 @@ export default function Home() {
           </h2>
           <div className="mt-12 grid gap-8 md:grid-cols-3">
             {features.map((feature, index) => (
-              <Card key={index} className="text-center border-border/50 shadow-lg hover:shadow-xl transition-shadow duration-300">
-                <CardHeader>
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent/10">
-                    {feature.icon}
-                  </div>
-                  <CardTitle className="font-headline mt-4">{feature.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-foreground/70">{feature.description}</p>
-                </CardContent>
-              </Card>
+              <div key={index} className="text-center p-8 border border-transparent rounded-lg hover:bg-card hover:border-border/50 hover:shadow-lg transition-all duration-300">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent/10 mb-6">
+                  {feature.icon}
+                </div>
+                <h3 className="font-headline text-xl font-semibold mb-2">{feature.title}</h3>
+                <p className="text-foreground/70">{feature.description}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -79,3 +92,5 @@ export default function Home() {
     </>
   );
 }
+
+    
