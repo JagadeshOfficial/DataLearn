@@ -45,33 +45,34 @@ export function Header() {
           <BrainCircuit className="h-6 w-6 text-accent" />
           <span className="font-bold font-headline text-xl">DataLearn</span>
         </Link>
-        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
-          <Link href="/courses" className={cn("transition-colors hover:text-accent", pathname.startsWith("/courses") ? "text-accent" : "text-foreground/60")}>
-            <Book className="h-4 w-4 inline-block mr-1" />
-            Courses
-          </Link>
-          <Link href="/about" className={cn("transition-colors hover:text-accent", pathname === "/about" ? "text-accent" : "text-foreground/60")}>
-            <Info className="h-4 w-4 inline-block mr-1" />
-            About
-          </Link>
-          <Link href="/contact" className={cn("transition-colors hover:text-accent", pathname === "/contact" ? "text-accent" : "text-foreground/60")}>
-            <Mail className="h-4 w-4 inline-block mr-1" />
-            Contact
-          </Link>
-          {isAuthenticated && userRole === 'student' && (
-            <Link href="/dashboard" className={cn("transition-colors hover:text-accent", pathname === "/dashboard" ? "text-accent" : "text-foreground/60")}>
-                <LayoutDashboard className="h-4 w-4 inline-block mr-1" />
-                Dashboard
-            </Link>
-          )}
-           {isAuthenticated && userRole === 'instructor' && (
-              <Link href="/instructor/dashboard" className={cn("transition-colors hover:text-accent", pathname.startsWith("/instructor") ? "text-accent" : "text-foreground/60")}>Instructor</Link>
-          )}
-          {isAuthenticated && userRole === 'admin' && (
-              <Link href="/admin/dashboard" className={cn("transition-colors hover:text-accent", pathname.startsWith("/admin") ? "text-accent" : "text-foreground/60")}>Admin</Link>
-          )}
-        </nav>
+        
         <div className="flex flex-1 items-center justify-end space-x-4">
+          <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
+            <Link href="/courses" className={cn("transition-colors hover:text-accent", pathname.startsWith("/courses") ? "text-accent" : "text-foreground/60")}>
+              <Book className="h-4 w-4 inline-block mr-1" />
+              Courses
+            </Link>
+            <Link href="/about" className={cn("transition-colors hover:text-accent", pathname === "/about" ? "text-accent" : "text-foreground/60")}>
+              <Info className="h-4 w-4 inline-block mr-1" />
+              About
+            </Link>
+            <Link href="/contact" className={cn("transition-colors hover:text-accent", pathname === "/contact" ? "text-accent" : "text-foreground/60")}>
+              <Mail className="h-4 w-4 inline-block mr-1" />
+              Contact
+            </Link>
+            {isAuthenticated && userRole === 'student' && (
+              <Link href="/dashboard" className={cn("transition-colors hover:text-accent", pathname === "/dashboard" ? "text-accent" : "text-foreground/60")}>
+                  <LayoutDashboard className="h-4 w-4 inline-block mr-1" />
+                  Dashboard
+              </Link>
+            )}
+             {isAuthenticated && userRole === 'instructor' && (
+                <Link href="/instructor/dashboard" className={cn("transition-colors hover:text-accent", pathname.startsWith("/instructor") ? "text-accent" : "text-foreground/60")}>Instructor</Link>
+            )}
+            {isAuthenticated && userRole === 'admin' && (
+                <Link href="/admin/dashboard" className={cn("transition-colors hover:text-accent", pathname.startsWith("/admin") ? "text-accent" : "text-foreground/60")}>Admin</Link>
+            )}
+          </nav>
           {isAuthenticated ? (
              <DropdownMenu>
               <DropdownMenuTrigger asChild>
