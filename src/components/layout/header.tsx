@@ -18,7 +18,7 @@ import { user } from '@/lib/data';
 
 export function Header() {
   const pathname = usePathname();
-  const isAuthPage = pathname === '/login' || pathname === '/signup';
+  const isAuthPage = pathname.startsWith('/login') || pathname === '/signup';
    if (pathname.startsWith('/courses/')) {
     const segments = pathname.split('/');
     if (segments.includes('lessons') || segments.includes('quizzes') || segments.includes('assignments')) {
@@ -29,9 +29,9 @@ export function Header() {
   if (isAuthPage) return null;
 
   // Mocked for demonstration. In a real app, this would come from a session/context.
-  const isAuthenticated = true; 
+  const isAuthenticated = false; // Set to false to show login options, true to show dashboard links
   // This would also come from the user's session data
-  const userRole = 'admin'; // Can be 'student', 'instructor', or 'admin'
+  const userRole = 'student'; // Can be 'student', 'instructor', or 'admin'
 
 
   return (
@@ -43,7 +43,7 @@ export function Header() {
         </Link>
         {isAuthenticated && (
             <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
-                {userRole !== 'admin' && (
+                {userRole === 'student' && (
                   <>
                     <Link href="/dashboard" className={cn("transition-colors hover:text-accent", pathname === "/dashboard" ? "text-accent" : "text-foreground/60")}>Dashboard</Link>
                     <Link href="/courses" className={cn("transition-colors hover:text-accent", pathname.startsWith("/courses") ? "text-accent" : "text-foreground/60")}>Courses</Link>
@@ -59,7 +59,7 @@ export function Header() {
         )}
         <div className="flex flex-1 items-center justify-end space-x-4">
           {isAuthenticated ? (
-            <DropdownMenu>
+             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative h-8 w-8 rounded-full">
                   <Avatar className="h-9 w-9">
@@ -83,15 +83,29 @@ export function Header() {
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
-                  <Link href="/login">Log out</Link>
+                  <Link href="/">Log out</Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
             <>
-              <Button asChild variant="ghost">
-                <Link href="/login">Login</Link>
-              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost">Sign In</Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem asChild>
+                    <Link href="/login/student">Sign in as Student</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/login/instructor">Sign in as Instructor</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/login/admin">Sign in as Admin</Link>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+
               <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
                 <Link href="/signup">Sign Up</Link>
               </Button>
