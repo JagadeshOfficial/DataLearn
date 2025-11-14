@@ -19,6 +19,12 @@ import { user } from '@/lib/data';
 export function Header() {
   const pathname = usePathname();
   const isAuthPage = pathname === '/login' || pathname === '/signup';
+   if (pathname.startsWith('/courses/')) {
+    const segments = pathname.split('/');
+    if (segments.includes('lessons') || segments.includes('quizzes') || segments.includes('assignments')) {
+      return null;
+    }
+  }
 
   if (isAuthPage) return null;
 
